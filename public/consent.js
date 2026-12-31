@@ -165,14 +165,7 @@
       else if (href.indexOf('wa.me') > -1 || href.indexOf('whatsapp') > -1) elTrack('whatsapp_click', { page: location.pathname });
       else if (/hebrew-will-guide|lovable\.app|privacy-shield|privacy-scanner/.test(href)) elTrack('tool_start', { tool_url: href, page: location.pathname });
     });
-    if (!document.querySelector('[data-cookie-settings]')) {
-      var foot = document.querySelector('footer') || document.body;
-      if (foot) {
-        var l = document.createElement('button'); l.type = 'button'; l.setAttribute('data-cookie-settings', ''); l.textContent = 'הגדרות עוגיות';
-        l.style.cssText = 'display:inline-block;margin:8px 0;background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;font-size:.85em;cursor:pointer';
-        var wrap = document.createElement('div'); wrap.appendChild(l); foot.appendChild(wrap);
-      }
-    }
+    // The footer has its own "הגדרות עוגיות" button (React renders it after this runs).
     if (!consent) show();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
