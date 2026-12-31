@@ -65,8 +65,7 @@ export function ExitIntentPopup({ onStart }: Props) {
           </h3>
 
           <p className="text-sm text-muted-foreground leading-relaxed mb-6">
-            ענו על מספר שאלות פשוטות וקבלו נוסח צוואה ראשוני בהתאמה אישית —
-            ללא התחייבות וללא עלות.
+            ענו על מספר שאלות פשוטות וקבלו נוסח צוואה ראשוני בהתאמה אישית, ללא התחייבות.
           </p>
 
           <button

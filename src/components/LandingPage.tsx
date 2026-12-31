@@ -24,7 +24,7 @@ export function LandingPage({ onNoWill, onExistingWill }: Props) {
           </h1>
 
           <p className="mt-4 text-sm md:text-base text-accent-foreground/80 leading-relaxed max-w-lg mx-auto">
-            ענו על כמה שאלות פשוטות וקבלו טיוטת צוואה דיגיטלית ראשונית — בחינם, ללא התחייבות.
+            ענו על כמה שאלות פשוטות וקבלו טיוטת צוואה דיגיטלית ראשונית, ללא התחייבות.
           </p>
 
           {/* Trust badges */}
@@ -103,24 +103,10 @@ export function LandingPage({ onNoWill, onExistingWill }: Props) {
             <div>
               <p className="font-bold text-[#0d1b2e] text-sm">עו״ד אלון אלישע</p>
               <p className="text-xs text-[#555] leading-relaxed">
-                מומחה לדיני ירושה וצוואות. ניסיון של שנים בליווי משפחות.
+                עו״ד אלון אלישע, עורך דין אזרחי ומסחרי. עוסק גם בצוואות ובירושות.
                 הכלי הדיגיטלי חוסך את הפרוצדורה — אתם מקבלים את אותו שירות מקצועי, בפחות.
               </p>
             </div>
-          </div>
-
-          {/* Testimonials */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-            {[
-              { name: "אוריאן ישראל", text: "אלון ליווה אותי בצורה מקצועית ואישית. הכל היה ברור, שקוף ומדויק." },
-              { name: "אביב קריקון", text: "זמין, מקצועי, ועם תשומת לב לכל פרט. שירות ברמה גבוהה." },
-              { name: "אלה בן דוד", text: "עורך דין שמדבר בגובה העיניים. הכל נעשה בצורה נוחה ומהירה." },
-            ].map((t) => (
-              <div key={t.name} className="bg-white rounded-lg p-3 border border-[#e8e0d0] text-right">
-                <p className="text-[11px] text-[#555] leading-relaxed mb-1.5">"{t.text}"</p>
-                <p className="text-[11px] font-bold text-[#c9a84c]">— {t.name}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>

@@ -214,7 +214,7 @@ export function ResultPage({
               : "רוצה לוודא שהצוואה שלך תקפה ומעודכנת?"}
           </h2>
           <p className="text-xs md:text-sm text-muted-foreground mb-5 md:mb-6 leading-relaxed max-w-md mx-auto">
-            עו"ד אלון אלישע, מומחה לדיני ירושה וצוואות, מציע שיחת ייעוץ ראשונית
+            עו״ד אלון אלישע, עורך דין אזרחי ומסחרי שעוסק גם בצוואות ובירושות, מציע שיחת ייעוץ ראשונית
             ללא התחייבות — כדי לוודא שהמשפחה שלך מוגנת.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -238,7 +238,7 @@ export function ResultPage({
             </a>
           </div>
           <p className="text-[10px] md:text-xs text-muted-foreground/60 mt-4">
-            שיחת הייעוץ הראשונית ללא עלות וללא התחייבות
+            שיחת הייעוץ הראשונית ללא התחייבות
           </p>
         </div>
 
