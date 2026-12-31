@@ -111,7 +111,7 @@ export function LeadCapture({ answers, track = "noWill", intent, willDraftData, 
       // continue to backup
     }
 
-    // Backup: ntfy.sh + FormSubmit, and forward to the dashboard intake endpoint.
+    // Backup: FormSubmit, and forward to the dashboard intake endpoint.
     // The intake call is made server-side inside /api/lead so the shared secret
     // never ships in the browser bundle.
     try {

@@ -1,6 +1,5 @@
 export const config = { runtime: "edge" };
 
-const NTFY_TOPIC = "https://ntfy.sh/elisha-law-leads";
 const NOTIFY_EMAIL = "alonelisha3@gmail.com";
 
 const EMAIL_NOT_PROVIDED = "לא נמסר";
@@ -67,36 +66,10 @@ export default async function handler(req) {
     });
   }
 
-  const results = { ntfy: false, formsubmit: false, dashboard: false };
+  const results = { formsubmit: false, dashboard: false };
 
   // Formspree is sent directly from the browser (Hebrew encoding works there)
-  // This API route handles only ntfy + FormSubmit backups
-
-  // 1. ntfy.sh — push notification
-  try {
-    const msg = [
-      `שם: ${fullName}`,
-      `טלפון: ${phone}`,
-      `אימייל: ${email || "לא נמסר"}`,
-      `סוג פנייה: ${intentType || ""}`,
-      `סוג צוואה: ${willType || "לא ידוע"}`,
-      `זמן: ${timestamp || ""}`,
-      `תשובות: ${answersSummary || ""}`,
-    ].join("\n");
-
-    const res = await fetch(NTFY_TOPIC, {
-      method: "POST",
-      headers: {
-        "Title": `ליד חדש: ${fullName} | ${phone}`,
-        "Tags": "briefcase,moneybag",
-        "Priority": "high",
-      },
-      body: msg,
-    });
-    results.ntfy = res.ok;
-  } catch (err) {
-    console.error("ntfy failed:", err);
-  }
+  // This API route handles the FormSubmit backup and the dashboard intake
 
   // 3. FormSubmit — backup email (may need activation)
   try {
@@ -191,13 +164,13 @@ export default async function handler(req) {
     }
   }
 
-  // ntfy and FormSubmit only tell the office a lead arrived. The row the campaign
+  // FormSubmit only tells the office a lead arrived. The row the campaign
   // is measured on lives in the dashboard, so a rejection there is a failed lead
-  // even when both notifications went out. Reporting 200/success on a 401 is how
+  // even when the notification went out. Reporting 200/success on a 401 is how
   // a rotated secret stayed invisible for as long as it did.
   const intakeAttempted = Boolean(intakeUrl && intakeSecret);
   const dashboardRejected = intakeAttempted && results.dashboard !== true;
-  const anySuccess = results.ntfy || results.formsubmit || results.dashboard === true;
+  const anySuccess = results.formsubmit || results.dashboard === true;
   const success = anySuccess && !dashboardRejected;
 
   return new Response(

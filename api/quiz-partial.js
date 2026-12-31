@@ -4,7 +4,7 @@ export const config = { runtime: "edge" };
  * Partial quiz snapshots from visitors who abandon mid-flow.
  *
  * Deliberately dashboard-only: these fire on every tab-hide, so routing them
- * through the ntfy/FormSubmit/Formspree paths used by /api/lead would bury the
+ * through the FormSubmit/Formspree paths used by /api/lead would bury the
  * owner in notifications. Email stays the safety net for real submissions.
  */
 export default async function handler(req) {
