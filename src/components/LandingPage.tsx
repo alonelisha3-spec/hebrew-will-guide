@@ -75,7 +75,7 @@ export function LandingPage({ onNoWill, onExistingWill }: Props) {
             {[
               { step: "1", title: "עונים על שאלון קצר", desc: "שאלות פשוטות על המצב המשפחתי והרכוש — בלי ידע משפטי" },
               { step: "2", title: "מקבלים טיוטת צוואה", desc: "המערכת מייצרת טיוטה ראשונית מותאמת לתשובות שלכם" },
-              { step: "3", title: "משלימים עם עורך דין", desc: "מי שרוצה ממשיך לבדיקה ולהתאמה עם עו״ד אלון אלישע." },
+              { step: "3", title: "ממשיכים לעורך דין, אם רוצים", desc: "מי שרוצה ממשיך לבדיקה ולהתאמה עם עו״ד אלון אלישע." },
             ].map((item) => (
               <div key={item.step} className="bg-card rounded-xl border border-border p-5">
                 <div className="w-10 h-10 rounded-full bg-primary/10 text-primary font-bold text-lg flex items-center justify-center mx-auto mb-3">
