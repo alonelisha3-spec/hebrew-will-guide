@@ -22,6 +22,8 @@ export function Footer() {
           <Link to="/terms" className="hover:text-primary transition-colors">תנאי שימוש</Link>
           <span>·</span>
           <Link to="/privacy" className="hover:text-primary transition-colors">מדיניות פרטיות</Link>
+          <span>·</span>
+          <button type="button" data-cookie-settings className="hover:text-primary transition-colors">הגדרות עוגיות</button>
         </div>
 
         <div className="border-t border-accent-foreground/10 pt-6">

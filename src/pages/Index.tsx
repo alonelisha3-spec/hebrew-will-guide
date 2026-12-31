@@ -10,7 +10,6 @@ import { LeadCapture } from "@/components/LeadCapture";
 import { ResultPage } from "@/components/ResultPage";
 import { ExitIntentPopup } from "@/components/ExitIntentPopup";
 import { noWillQuestions, existingWillQuestions } from "@/lib/questions";
-import { resetPartialQuizState } from "@/lib/partialQuiz";
 import { isFromSource } from "@/lib/utm";
 import {
   generateWillPreview,
@@ -341,7 +340,6 @@ export default function Index() {
   }, [track, answers]);
 
   function resetFlowForTrack(nextTrack: Track) {
-    resetPartialQuizState();
     setTrack(nextTrack);
     setAnswers({});
     setIntent("callback");

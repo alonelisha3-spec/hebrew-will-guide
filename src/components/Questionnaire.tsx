@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { ArrowRight } from "lucide-react";
 import type { Question } from "@/lib/questions";
 import { trackEvent } from "@/lib/tracking";
-import { markQuizCompleted, sendPartialQuiz } from "@/lib/partialQuiz";
 
 interface Props {
   questions: Question[];
@@ -28,48 +27,20 @@ export function Questionnaire({ questions: questionList, track, onComplete }: Pr
     }
   }, [activeQuestions.length, currentIndex]);
 
-  // Track quiz_abandon on page unload if quiz started but not completed.
-  // beforeunload is unreliable on mobile Safari, so the partial-answer snapshot
-  // hangs off visibilitychange/pagehide, which do fire there.
+  // Track quiz_abandon on page unload: the step number only, no answers (Alon, 31.12.2026).
+  // Partial answers are no longer sent anywhere.
   useEffect(() => {
     function reportAbandon() {
       if (typeof window.gtag === "function") {
-        window.gtag("event", "quiz_abandon", {
-          step_number: currentIndex + 1,
-          question_id: question?.id ?? "",
-          total_steps: totalSteps,
-        });
+        window.gtag("event", "quiz_abandon", { step_number: currentIndex + 1 });
       }
     }
 
-    function sendSnapshot() {
-      sendPartialQuiz({
-        track,
-        questionList,
-        answers,
-        stepIndex: currentIndex,
-        totalSteps,
-      });
-    }
-
-    function handleBeforeUnload() {
-      reportAbandon();
-      sendSnapshot();
-    }
-
-    function handleVisibilityChange() {
-      if (document.visibilityState === "hidden") sendSnapshot();
-    }
-
-    window.addEventListener("beforeunload", handleBeforeUnload);
-    window.addEventListener("pagehide", sendSnapshot);
-    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("beforeunload", reportAbandon);
     return () => {
-      window.removeEventListener("beforeunload", handleBeforeUnload);
-      window.removeEventListener("pagehide", sendSnapshot);
-      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("beforeunload", reportAbandon);
     };
-  }, [currentIndex, question?.id, totalSteps, track, questionList, answers]);
+  }, [currentIndex]);
 
   if (!question) return null;
 
@@ -97,7 +68,6 @@ export function Questionnaire({ questions: questionList, track, onComplete }: Pr
     if (nextIdx < nextActive.length) {
       setCurrentIndex(nextIdx);
     } else {
-      markQuizCompleted();
       onComplete(currentAnswers);
     }
   }
